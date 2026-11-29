@@ -52,6 +52,18 @@
 
 計算とデータは `entry_core.py`（Streamlit 非依存、`python entry_core.py` で自己チェック）。費用・順番の境目は仮置きです。
 
+## 学校長への提案ダッシュボード（`principal_app.py`）
+
+校長に見せるための、独立した入口のダッシュボードです（`streamlit run principal_app.py`）。2つのコーナーがあります。
+
+| コーナー | ファイル | できること |
+|---|---|---|
+| ❶「好き」から就職へ（URL `/`） | `views/hobby.py` | アニメ・マンガ・ゲームが好きな生徒を、憧れの職種の「となり」にある求人の多い職種へつなぐ3年間のロードマップ。① なぜ今か（広島県の入試・学級減の公表値と出典、他県の先例）② 5分野の全体像・検定マップ・高卒就職しやすさ ③ 分野別ロードマップ（職種・3年間・生成AIの影響）④ 生徒の「好き」と得意から相性の高い職種を探す ⑤ 検定の見込みをベイズで見る ⑥ 学校長への段階提案・KPI・無料ソフト・トーク ⑦ 学校・家庭でできること／注意点 |
+| ❷ 働く入口をつくる：校長への提案（URL `/entry`） | `views/entry.py` | 上の「作業学習×生成AIで『働く入口』をつくる」と同じページを共有 |
+
+❶ の計算とデータは `hobby_core.py`（Streamlit 非依存、`python hobby_core.py` で自己チェック）。相性の点・就職のしやすさは仮置きで、入試の数字は2026年11月時点の公表値です。
+Streamlit Community Cloud では、Main file path に `principal_app.py` を指定すると別のアプリとして公開できます。
+
 ## 農＋X：ひとり情シス・コーポレートIT（生成AI＆AIエージェント活用編）
 
 X のひとつとして、小さな農業法人の「ひとり情シス」（畑の仕事と兼務するIT担当）を想定したページです（`views/corpit.py`、URLは `/corpit`）。
@@ -99,7 +111,8 @@ URL は `social.py` で一括管理しています（姉妹サイト「スマー
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app.py              # 農＋X ダッシュボード本体
+streamlit run principal_app.py    # 学校長への提案ダッシュボード
 ```
 
 ## 確かめる
@@ -111,6 +124,7 @@ python insta_core.py     # Instagram 投稿部品の自己チェック
 python diary_core.py     # 困りごと分析の部品の自己チェック
 python entry_core.py     # 「働く入口」提案ページの部品の自己チェック
 python corpit_core.py    # ひとり情シス・コーポレートITの部品の自己チェック
+python hobby_core.py     # 「好き」から就職へ（学校長への提案 ❶）の部品の自己チェック
 pip install pytest && pytest -q   # 部品のテスト＋全ページの描画テスト
 ```
 
@@ -149,6 +163,8 @@ insta_core.py     Instagram 投稿の部品（本文・画像の整形、API呼�
 diary_core.py     「X 売る」⑥ 困りごと分析の部品（匿名化・件数と回数・否定の印・ベイズ・照合。Streamlit 非依存）
 diary_ui.py       「X 売る」⑥ 支援先の声を読む の画面
 insta_ui.py       「X 売る」⑦ Instagram に投稿する の画面
+principal_app.py  学校長への提案ダッシュボードの入口（❶ views/hobby.py と ❷ views/entry.py）
+hobby_core.py     ❶「好き」から就職へのデータと計算（Streamlit 非依存）
 app.py            入口（st.navigation で「農＋X」5ページと「道具箱」7ページを束ねる）
 nox_core.py       農＋X のデータと計算（Streamlit 非依存）
 genai_core.py     道具箱のデータと計算（Streamlit 非依存）
