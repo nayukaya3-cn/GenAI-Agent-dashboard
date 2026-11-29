@@ -65,7 +65,7 @@
 Streamlit Community Cloud では、Main file path に `principal_app.py` を指定すると別のアプリとして公開できます。
 
 **⑧ 研究事例（非公開）**：本文はこのリポジトリ（公開）に入れず、Streamlit の Secrets の `[case_study]` に置きます（`passcode` と `data`。形は `case_core.py` の `SCHEMA`・`SAMPLE`、ひな形は `.streamlit/secrets.toml.example`）。
-合言葉を知っている作成者だけが開けます（まちがいは5回まで）。Secrets が無いときは「非公開」とだけ表示します。画面は `case_ui.py`、テストは架空の `SAMPLE` で行います。
+合言葉を知っている作成者だけが開けます（まちがいは5回まで）。Secrets が無いときは「非公開」とだけ表示します。続編は `[case_study_2]`・`[case_study_3]` … の表に `data` だけを置くと、同じ合言葉で開いたあと切りかえて見られます（前後の測定がない実践記録は `measures`・`marks` を空にし、`timeline`・`partners`・`equipment` などの任意項目を使います）。画面は `case_ui.py`、テストは架空の `SAMPLE` で行います。
 本文の語句がリポジトリに混ざっていないかは、手元の語句リストを `CASE_PRIVATE_WORDS=語句リストのパス pytest -q tests/test_case.py` で確かめます。
 
 ## 農＋X：ひとり情シス・コーポレートIT（生成AI＆AIエージェント活用編）
