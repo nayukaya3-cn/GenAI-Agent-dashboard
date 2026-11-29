@@ -5,6 +5,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import case_ui
 import entry_core as ec
 import hobby_core as hc
 import ui
@@ -16,7 +17,7 @@ st.info(hc.PITCH, icon="🏫")
 st.divider()
 
 tabs = st.tabs(["① なぜ今か", "② 全体像", "③ 分野別ロードマップ", "④ 生徒の「好き」から探す",
-                "⑤ 検定の見込み（ベイズ）", "⑥ 学校長への提案", "⑦ 学校・家庭／注意点"])
+                "⑤ 検定の見込み（ベイズ）", "⑥ 学校長への提案", "⑦ 学校・家庭／注意点", "⑧ 研究事例 🔒"])
 
 # ------------------------------------------------------------
 with tabs[0]:
@@ -185,5 +186,9 @@ with tabs[6]:
         st.markdown("\n".join(f"- {x}" for x in hc.HOME_DO))
     st.subheader("注意点")
     st.dataframe(pd.DataFrame(hc.CAUTIONS, columns=["項目", "注意すること"]), hide_index=True, width="stretch")
+
+# ------------------------------------------------------------
+with tabs[7]:
+    case_ui.render()   # 本文は Secrets にあり、合言葉を知っている作成者だけが開ける
 
 ui.contact()
