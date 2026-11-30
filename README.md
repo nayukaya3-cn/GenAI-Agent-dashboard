@@ -14,10 +14,10 @@
 | 農＋X | `views/nox_home.py` | モノから暮らしの風景へ、の整理。レジリエンスの3点、3つの原則、はじめの一歩、人手と関係人口 |
 | 農 | `views/nox_rotation.py` | ブロック輪作の一年。農・加工・X（講師・支援・発信・体験）の月別時間を重ね、余白を見る |
 | 収入 | `views/nox_portfolio.py` | 収入の柱を組み合わせ、天候・不作・契約の成否を1万年分引いて「悪い年（下位5%）」の手取りを比べる |
-| X 売る | `views/nox_market.py` | 風景パッケージの設計、発信カレンダー→生成AIに貼る質問文、ファンの育ち方とLTV、MVPのベイズ判定、農業法人への支援メニュー、⑥ 支援先の声を読む（作業日誌・定期便の感想の困りごと分析：匿名化→件数と回数→原文で人が判定→作業ごとの割合のベイズ推定→エージェントに任せる候補→生成AIの答えの照合と報告） |
+| X 売る | `views/nox_market.py` | 風景パッケージの設計、発信カレンダー→生成AIに貼る質問文、ファンの育ち方とLTV、MVPのベイズ判定、農業法人への支援メニュー、⑥ 支援先の声を読む（作業日誌・定期便の感想の困りごと分析：匿名化→件数と回数→原文で人が判定→作業ごとの割合のベイズ推定→エージェントに任せる候補→生成AIの答えの照合と報告→語の特徴：となりの文字・作業ごとのTF-IDF・困りごとの連鎖・判定モデル（ナイーブベイズ）・時期で分けた比較） |
 | X 教える | `views/nox_teach.py` | 作業学習→技能検定→職場体験実習→就職・定着の流れ、畑の工程↔検定種目↔実習先、評価表で級の目安と次のめあて、3場面の記録（JEED の3段階・CSV）、POP特別編（`static/pop_card.html`）、卒業生講座、同じ工程の「なぜ」＝「科学と人間生活」 |
 
-計算は `nox_core.py`（Streamlit 非依存、`python nox_core.py` で自己チェック）。⑥ の困りごと分析は `diary_core.py`（同じく `python diary_core.py`）と `diary_ui.py`。ブラウザだけで動くフル版は `static/diary_analysis.html`（ページからダウンロードできます）。
+計算は `nox_core.py`（Streamlit 非依存、`python nox_core.py` で自己チェック）。⑥ の困りごと分析は `diary_core.py`（同じく `python diary_core.py`）と `diary_ui.py`。「6 語の特徴」タブ（テキスト分析 第5〜7回：区切り・N-gram・BoW/TF-IDF）は `diary_text.py`（`python diary_text.py`）と `diary_text_ui.py`。Google Colab で同じ部品を上から確かめるノートは `notebooks/06_diary_voice_textanalysis_colab.ipynb`（第1〜7回との対応表・記録欄・テストと差分づくりつき）。ブラウザだけで動くフル版は `static/diary_analysis.html`（ページからダウンロードできます）。
 
 ## 生成AIの道具箱（01〜07）
 
