@@ -1,6 +1,6 @@
 """「X 売る」ページの ⑥ 支援先の声を読む（作業日誌・お客さんの感想の困りごと分析）の画面部分
 
-計算は diary_core.py（Streamlit 非依存）。ブラウザ1枚で動くフル版は static/diary_analysis.html。
+計算は diary_core.py・diary_text.py（Streamlit 非依存）。「6 語の特徴」は diary_text_ui.py。ブラウザ1枚で動くフル版は static/diary_analysis.html。
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 
 import diary_core as dc
+import diary_text_ui
 import ui
 
 HTML_PATH = Path(__file__).resolve().parent / "static" / "diary_analysis.html"
@@ -96,7 +97,7 @@ def section(farm_name: str = "") -> None:
     st.session_state[f"{key}_src"] = cfg["text"]
     st.caption(f"問い：{p['question']}")
 
-    t1, t2, t3, t4, t5 = st.tabs(["1 匿名化", "2 数える", "3 原文を読む", "4 示唆", "5 確かめて報告"])
+    t1, t2, t3, t4, t5, t6 = st.tabs(["1 匿名化", "2 数える", "3 原文を読む", "4 示唆", "5 確かめて報告", "6 語の特徴（N-gram・TF-IDF）"])
     with t3:   # 人の判定は 2・4・5 でも使うので、先に組み立てる
         labels = _judge_table(d, key)
         acc = dc.rule_accuracy(rows, groups, labels)
@@ -230,6 +231,9 @@ def section(farm_name: str = "") -> None:
         st.markdown("**提出・共有の前に、自分で確認**")
         for i, t in enumerate(dc.REPORT_CHECKS):
             st.checkbox(t, key=f"{key}_chk{i}")
+
+    with t6:
+        diary_text_ui.tab(d, labels, st.session_state.get(f"{key}_basis") or "human", key)
 
     st.markdown("**ブラウザだけで動くフル版（HTML）**：同じ手順に、語の区切り方の比較・となりの語（N-gram）・困りごとの連鎖・判定モデル（ナイーブベイズ）を加えたものです。"
                 "ダウンロードしてブラウザで開くと、貼った文は外へ送られません。")
